@@ -1,0 +1,172 @@
+/* Base Reset and Fonts */
+body {
+  margin: 0;
+  padding: 0;
+  font-family: "Inter", Arial, Helvetica, sans-serif;
+  background: #f8f9fa;
+  color: #222;
+  line-height: 1.6;
+}
+
+/* Container */
+.container {
+  width: 90%;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 40px 0;
+}
+
+/* Section Titles */
+.section-title {
+  color: #26734d;
+  font-family: "Playfair Display", serif;
+  font-weight: 700;
+  font-size: 2.2rem;
+  margin-bottom: 16px;
+  text-align: center;
+}
+.section-title::after {
+  content: "";
+  display: block;
+  width: 60px;
+  height: 3px;
+  background: #26734d;
+  margin: 16px auto 0 auto;
+  border-radius: 2px;
+}
+
+/* Hero / Banner */
+.hero {
+  background: url('./assets/hero_bg.jpg') center/cover no-repeat;
+  color: #fff;
+  min-height: 55vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Buttons */
+.cta-button,
+.btn-primary {
+  display: inline-block;
+  background: #26734d;
+  color: #fff;
+  padding: 12px 28px;
+  border-radius: 22px;
+  border: none;
+  font-size: 1rem;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background 0.2s;
+  margin: 16px 0;
+}
+.cta-button:hover,
+.btn-primary:hover {
+  background: #195331;
+}
+
+.btn-primary:active {
+  background: #133924;
+}
+
+/* Card Grids */
+.destinations-grid, .concepts-grid, .yoga-content {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 24px;
+  justify-content: center;
+}
+
+.destination-card, .concept-card {
+  background: #fff;
+  border-radius: 10px;
+  box-shadow: 0 4px 24px rgba(38, 115, 77, 0.08);
+  padding: 18px;
+  flex: 1 1 250px;
+  min-width: 250px;
+  max-width: 340px;
+  margin: 16px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+/* Image Cards */
+.destination-img, .yoga-image {
+  width: 100%;
+  height: 210px;
+  object-fit: cover;
+  border-radius: 10px 10px 0 0;
+  margin-bottom: 12px;
+}
+
+/* Yoga Section */
+.yoga-content {
+  align-items: flex-start;
+}
+.yoga-image {
+  width: 320px;
+  margin-right: 32px;
+}
+.yoga-text {
+  flex: 1;
+}
+
+/* Contact Form */
+.contact-form {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  background: #fff;
+  padding: 28px 32px;
+  border-radius: 10px;
+  max-width: 450px;
+  margin: 32px auto 0 auto;
+  box-shadow: 0 4px 18px rgba(38,115,77,0.08);
+}
+.contact-form label {
+  margin-bottom: 4px;
+  font-weight: 500;
+}
+.contact-form input, .contact-form textarea {
+  padding: 10px;
+  border-radius: 5px;
+  border: 1px solid #c8c8c8;
+  font-size: 1rem;
+  font-family: inherit;
+  resize: vertical;
+}
+.contact-form button {
+  align-self: flex-end;
+}
+
+/* Nav / Misc (if you need) */
+nav, .navbar, .nav-menu, .nav-container {
+  background: #26734d;
+  color: #fff;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .container {
+    width: 98%;
+    padding: 20px 0;
+  }
+  .destinations-grid, .concepts-grid, .yoga-content {
+    flex-direction: column;
+    gap: 0;
+  }
+  .destination-card, .concept-card {
+    margin: 22px 0;
+    max-width: 100%;
+  }
+  .yoga-image {
+    width: 100%;
+    margin: 0 0 18px 0;
+  }
+}
+
+/* Utility */
+strong { color: #26734d; }
+a { color: #26734d; text-decoration: none; }
+a:hover { text-decoration: underline; }
