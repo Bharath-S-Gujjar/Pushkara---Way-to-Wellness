@@ -1,4 +1,4 @@
-/* Base Reset and Fonts */
+/* General Reset and Fonts */
 body {
   margin: 0;
   padding: 0;
@@ -8,7 +8,6 @@ body {
   line-height: 1.6;
 }
 
-/* Container */
 .container {
   width: 90%;
   max-width: 1200px;
@@ -16,7 +15,6 @@ body {
   padding: 40px 0;
 }
 
-/* Section Titles */
 .section-title {
   color: #26734d;
   font-family: "Playfair Display", serif;
@@ -39,7 +37,7 @@ body {
 .hero {
   background: url('./assets/hero_bg.jpg') center/cover no-repeat;
   color: #fff;
-  min-height: 55vh;
+  min-height: 65vh;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -60,11 +58,11 @@ body {
   transition: background 0.2s;
   margin: 16px 0;
 }
+
 .cta-button:hover,
 .btn-primary:hover {
   background: #195331;
 }
-
 .btn-primary:active {
   background: #133924;
 }
@@ -112,32 +110,212 @@ body {
   flex: 1;
 }
 
-/* Contact Form */
+/* CONTACT FORM CARD DESIGN */
+.contact-section {
+  background: #f8f9fa;
+  padding: 60px 0;
+}
+
+.contact-card {
+  background: #fff;
+  max-width: 520px;
+  margin: 40px auto;
+  border-radius: 20px;
+  box-shadow: 0 8px 40px rgba(38, 115, 77, 0.07), 0 2px 6px rgba(38, 115, 77, 0.04);
+  padding: 34px 32px 30px 32px;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+}
+
 .contact-form {
   display: flex;
   flex-direction: column;
-  gap: 18px;
-  background: #fff;
-  padding: 28px 32px;
-  border-radius: 10px;
-  max-width: 450px;
-  margin: 32px auto 0 auto;
-  box-shadow: 0 4px 18px rgba(38,115,77,0.08);
+  gap: 0;
+  background: none;
+  box-shadow: none;
+  padding: 0;
+  border-radius: 0px;
+  max-width: 100%;
+  margin: 0;
 }
+
 .contact-form label {
-  margin-bottom: 4px;
   font-weight: 500;
+  margin: 13px 0 6px 2px;
+  color: #232a23;
 }
-.contact-form input, .contact-form textarea {
-  padding: 10px;
-  border-radius: 5px;
-  border: 1px solid #c8c8c8;
-  font-size: 1rem;
+
+.contact-form input,
+.contact-form textarea {
+  width: 100%;
+  font-size: 1.08rem;
+  border-radius: 7px;
+  background: #f7f7f5;
+  border: 1px solid #e2e2e2;
+  margin-bottom: 2px;
+  padding: 10px 12px;
   font-family: inherit;
+  color: #222;
+  transition: border 0.16s, box-shadow 0.16s;
+  outline: none;
+  box-sizing: border-box;
+}
+.contact-form input:focus,
+.contact-form textarea:focus {
+  border: 1.5px solid #26734d;
+  background: #f5fffa;
+}
+
+.contact-form textarea {
+  min-height: 120px;
   resize: vertical;
 }
-.contact-form button {
+
+.contact-btn {
+  margin-top: 18px;
   align-self: flex-end;
+  border-radius: 22px;
+  padding: 10px 32px;
+  font-size: 1.1rem;
+  font-weight: 600;
+  background: #26734d;
+  color: #fff;
+  border: none;
+  cursor: pointer;
+  transition: background 0.17s;
+  letter-spacing: 0.2px;
+  box-shadow: 0 1px 8px rgba(38, 115, 77, 0.11);
+}
+.contact-btn:hover {
+  background: #195331;
+}
+
+
+
+
+
+
+
+
+
+
+/* Fix spacing and customize phone input for globe icon style */
+.react-phone-input {
+  width: 100%;
+}
+
+/* Make input background match card style */
+.react-phone-input input[type="tel"] {
+  font-size: 1.08rem;
+  border-radius: 14px !important;
+  background: #f7f7f5 !important;
+  border: 1px solid #e2e2e2 !important;
+  color: #232a23 !important;
+  padding-left: 60px !important;
+  transition: border 0.16s, box-shadow 0.16s;
+}
+.react-phone-input input[type="tel"]:focus {
+  border: 1.5px solid #26734d !important;
+  background: #f5fffa !important;
+}
+
+/* Style the flag dropdown button for globe, center alignment and softer effect */
+.react-phone-input .flag-dropdown {
+  border: none !important;
+  background: transparent !important;
+  left: 16px !important;
+  height: 100% !important;
+}
+.react-phone-input .selected-flag .arrow {
+  margin-left: 8px !important;
+}
+
+/* Globe default icon when no country is selected */
+/* .react-phone-input .selected-flag .flag {
+  width: 28px !important;
+  height: 28px !important;
+  background: none !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+} */
+.react-phone-input .selected-flag .flag {
+  position: relative;
+  width: 26px !important;
+  height: 26px !important;
+  display: flex !important;
+  align-items: center;
+  justify-content: center;
+}
+
+.react-phone-input .selected-flag .flag:empty::after {
+  content: "🌐";
+  font-size: 24px;
+  color: #26734d;
+  display: block;
+  margin-left: 0;
+}
+
+/* Space between flag and code when a country is picked */
+.react-phone-input .flag:not(:empty) {
+  margin-right: 12px !important;
+}
+
+/* Remove default box-shadow and outlines from dropdown for minimalism */
+.react-phone-input .country-list {
+  box-shadow: 0 4px 28px rgba(38,115,77,0.11) !important;
+  border-radius: 8px !important;
+  border: 1px solid #e2e2e2 !important;
+}
+
+/* Optional: align input button with rest of styled card forms */
+.react-phone-input .selected-flag {
+  padding-left: 0;
+  padding-top: 1px;
+  padding-bottom: 1px;
+  height: 46px !important;
+  border: none !important;
+  background: transparent !important;
+}
+
+/* Always render globe as background by default, override with flag as soon as a flag is set */
+.react-phone-input .selected-flag .flag {
+  position: relative;
+}
+
+/* Force globe emoji when no background-image is set or background-position is 0 0 (no country selected) */
+.react-phone-input .selected-flag .flag:not([style*="background-image"]),
+.react-phone-input .selected-flag .flag[style*="background-image: none"],
+.react-phone-input .selected-flag .flag[style*="background-position: 0 0"] {
+  background-image: none !important;
+}
+
+.react-phone-input .selected-flag .flag:not([style*="background-image"])::before,
+.react-phone-input .selected-flag .flag[style*="background-image: none"]::before,
+.react-phone-input .selected-flag .flag[style*="background-position: 0 0"]::before {
+  content: "🌐";
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 22px;
+  color: #26734d;
+  z-index: 1;
+}
+
+
+
+@media (max-width: 600px) {
+  .contact-card {
+    max-width: 98vw;
+    padding: 15px 4vw 18px 4vw;
+    font-size: 97%;
+  }
 }
 
 /* Nav / Misc (if you need) */
@@ -146,7 +324,294 @@ nav, .navbar, .nav-menu, .nav-container {
   color: #fff;
 }
 
+/* Footer Styles */
+.footer {
+  width: 100%;
+  background: #f8f9fa;
+  color: #26734d;
+  font-size: 1rem;
+  padding: 32px 0 18px 0;
+  box-sizing: border-box;
+  border-top: 1px solid #e9e9e9;
+  margin-top: 48px;
+}
+.footer-content {
+  max-width: 1200px;
+  margin: 0 auto;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-start;
+  padding: 0 5%;
+}
+.footer-brand {
+  flex: 1 1 200px;
+  min-width: 210px;
+}
+.footer-brand h2 {
+  margin: 0 0 8px 0;
+  font-family: "Playfair Display", serif;
+  font-size: 1.6rem;
+  font-weight: 700;
+}
+.footer-brand p {
+  margin: 0;
+  font-size: 1rem;
+  color: #405b52;
+}
+.footer-nav {
+  flex: 2 1 300px;
+  min-width: 180px;
+  display: flex;
+  align-items: flex-start;
+  justify-content: flex-start;
+  gap: 2.5rem;
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+.footer-nav li {
+  margin: 0;
+}
+.footer-nav a {
+  color: #26734d;
+  text-decoration: none;
+  font-size: 1.08rem;
+  font-weight: 500;
+  padding: 2px 4px;
+  transition: color 0.18s;
+}
+.footer-nav a:hover,
+.footer-nav a:focus {
+  color: #195331;
+  text-decoration: underline;
+}
+.footer-contact {
+  flex: 1 1 170px;
+  min-width: 150px;
+}
+.footer-contact a {
+  color: #26734d;
+  text-decoration: none;
+  font-size: 1rem;
+  display: block;
+  margin-bottom: 2px;
+  transition: color 0.15s;
+}
+.footer-contact a:hover {
+  color: #195331;
+  text-decoration: underline;
+}
+.footer-bottom {
+  width: 100%;
+  text-align: center;
+  font-size: 0.97rem;
+  color: #999;
+  margin-top: 18px;
+  padding-top: 8px;
+  border-top: 1px solid #ececec;
+}
+
+/* Header Styles */
+.header-bar {
+  width: 100%;
+  background: #26734d;
+  border-bottom: 1px solid #1b4931;
+  padding: 0;
+  position: relative;
+  z-index: 2;
+}
+.header-content {
+  max-width: 1200px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 18px 4vw 10px 4vw;
+  gap: 1.5rem;
+}
+.header-left {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
+}
+.header-title {
+  font-family: "Playfair Display", serif;
+  font-size: 1.6rem;
+  color: #fff;
+  margin: 0 0 2px 0;
+  font-weight: 700;
+  line-height: 1.18;
+}
+.header-subtitle {
+  font-size: 1.01rem;
+  line-height: 1.25rem;
+  color: #f8f9fa;
+  font-weight: 500;
+  margin-bottom: 1px;
+}
+.header-link {
+  color: #fff;
+  background: none;
+  padding: 2px 0;
+  font-weight: 500;
+  border-radius: 3px;
+  text-decoration: underline;
+  font-size: 1rem;
+}
+.header-link:hover {
+  color: #d0fff1;
+}
+
+/* NAVIGATION */
+.header-nav {
+  flex: 1;
+  display: flex;
+  justify-content: center;
+}
+.header-nav ul {
+  display: flex;
+  flex-direction: row;
+  gap: 2.2rem;
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+.header-nav-link {
+  color: #fff;
+  background: #26734d;
+  font-family: "Playfair Display", serif;
+  font-size: 1.08rem;
+  padding: 0.15em 1.2em;
+  border-radius: 5px;
+  text-decoration: none;
+  font-weight: 500;
+  transition: background 0.15s, color 0.15s;
+  box-shadow: none;
+  display: inline-block;
+}
+.header-nav-link:hover,
+.header-nav-link:focus {
+  background: #195331;
+  color: #d0fff1;
+  text-decoration: underline;
+}
+.header-right {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 6px;
+}
+.consult-button {
+  background: #fff;
+  color: #26734d;
+  padding: 9px 22px;
+  border: none;
+  border-radius: 22px;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  margin-bottom: 2px;
+  transition: background 0.2s, color 0.2s;
+  box-shadow: 0 1px 3px rgba(60, 100, 85, 0.05);
+}
+.consult-button:hover {
+  background: #f8f9fa;
+  color: #133924;
+}
+.header-call {
+  font-size: 1.01rem;
+  color: #fff;
+}
+.header-call-link {
+  color: #fff;
+  font-weight: 600;
+  text-decoration: none;
+  margin-left: 0.2em;
+  letter-spacing: 0.5px;
+}
+.header-call-link:hover {
+  text-decoration: underline;
+  color: #d0fff1;
+}
+@media (max-width: 950px) {
+  .header-content {
+    flex-direction: column;
+    align-items: stretch;
+    padding: 12px 2vw 8px 2vw;
+    gap: 1.15rem;
+  }
+  .header-nav ul {
+    gap: 1.3rem;
+  }
+  .header-right {
+    align-items: flex-start;
+  }
+}
+/* About Section */
+.about-content-flex {
+  display: flex;
+  align-items: stretch;
+  gap: 48px;
+  background: #fff;
+  border-radius: 18px;
+  box-shadow: 0 4px 32px rgba(38, 115, 77, 0.11), 0 1.5px 4px rgba(38, 115, 77, 0.08);
+  padding: 40px 48px;
+  max-width: 1050px;
+  margin: 0 auto;
+}
+.about-info-text {
+  flex: 2;
+  font-size: 1.08rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-width: 220px;
+}
+.about-info-text h3 {
+  margin: 0 0 8px 0;
+  font-size: 1.23rem;
+  color: #26734d;
+  font-family: "Playfair Display", serif;
+}
+.about-info-text p {
+  margin: 0 0 8px 0;
+}
+.about-image {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 180px;
+  max-width: 260px;
+  padding-left: 8px;
+}
+.about-img-animate {
+  width: 100%;
+  max-width: 220px;
+  border-radius: 18px 8px 18px 8px;
+  object-fit: cover;
+  box-shadow: 0 4px 12px rgba(38, 115, 77, 0.17);
+  transition: transform 0.4s cubic-bezier(.44,.17,.44,1.13);
+}
+.about-img-animate:hover {
+  transform: scale(1.05) rotate(-1.2deg);
+}
+
+/* Utility */
+strong { color: #26734d; }
+a { color: #26734d; text-decoration: none; }
+a:hover { text-decoration: underline; }
+
 /* Responsive Design */
+@media (max-width: 900px) {
+  .about-content-flex {
+    flex-direction: column;
+    padding: 20px 10px;
+    gap: 28px;
+  }
+}
 @media (max-width: 768px) {
   .container {
     width: 98%;
@@ -165,8 +630,72 @@ nav, .navbar, .nav-menu, .nav-container {
     margin: 0 0 18px 0;
   }
 }
+@media (max-width: 750px) {
+  .footer-content {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 22px;
+    padding: 0 6vw;
+  }
+  .footer-brand, .footer-nav, .footer-contact {
+    width: 100%;
+    min-width: unset;
+    flex: unset;
+  }
+  .footer-nav {
+    flex-direction: column;
+    gap: 0.85rem;
+    align-items: flex-start;
+  }
+}
 
-/* Utility */
-strong { color: #26734d; }
-a { color: #26734d; text-decoration: none; }
-a:hover { text-decoration: underline; }
+/* Why Choose Us Wide Card */
+.whychooseus-wide-card {
+  background: #fff;
+  border-radius: 18px;
+  box-shadow: 0 4px 32px rgba(38, 115, 77, 0.11), 0 1.5px 4px rgba(38, 115, 77, 0.08);
+  padding: 40px 48px;
+  max-width: 1050px;
+  margin: 0 auto 36px auto;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: stretch;
+}
+.whychooseus-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+}
+.whychooseus-list li {
+  display: flex;
+  align-items: flex-start;
+  font-size: 1.07rem;
+  color: #27343d;
+  line-height: 1.7;
+}
+.whychooseus-icon {
+  font-size: 1.52rem;
+  color: #26734d;
+  margin-right: 14px;
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+.whychooseus-highlight {
+  color: #26734d;
+  font-weight: 700;
+}
+
+/* Responsive for Why Choose Us wide card */
+@media (max-width: 900px) {
+  .whychooseus-wide-card {
+    padding: 22px 10px;
+    max-width: 97vw;
+  }
+  .whychooseus-list {
+    gap: 22px;
+  }
+}
