@@ -191,125 +191,7 @@ body {
   background: #195331;
 }
 
-
-
-
-
-
-
-
-
-
-/* Fix spacing and customize phone input for globe icon style */
-.react-phone-input {
-  width: 100%;
-}
-
-/* Make input background match card style */
-.react-phone-input input[type="tel"] {
-  font-size: 1.08rem;
-  border-radius: 14px !important;
-  background: #f7f7f5 !important;
-  border: 1px solid #e2e2e2 !important;
-  color: #232a23 !important;
-  padding-left: 60px !important;
-  transition: border 0.16s, box-shadow 0.16s;
-}
-.react-phone-input input[type="tel"]:focus {
-  border: 1.5px solid #26734d !important;
-  background: #f5fffa !important;
-}
-
-/* Style the flag dropdown button for globe, center alignment and softer effect */
-.react-phone-input .flag-dropdown {
-  border: none !important;
-  background: transparent !important;
-  left: 16px !important;
-  height: 100% !important;
-}
-.react-phone-input .selected-flag .arrow {
-  margin-left: 8px !important;
-}
-
-/* Globe default icon when no country is selected */
-/* .react-phone-input .selected-flag .flag {
-  width: 28px !important;
-  height: 28px !important;
-  background: none !important;
-  display: flex !important;
-  align-items: center !important;
-  justify-content: center !important;
-} */
-.react-phone-input .selected-flag .flag {
-  position: relative;
-  width: 26px !important;
-  height: 26px !important;
-  display: flex !important;
-  align-items: center;
-  justify-content: center;
-}
-
-.react-phone-input .selected-flag .flag:empty::after {
-  content: "🌐";
-  font-size: 24px;
-  color: #26734d;
-  display: block;
-  margin-left: 0;
-}
-
-/* Space between flag and code when a country is picked */
-.react-phone-input .flag:not(:empty) {
-  margin-right: 12px !important;
-}
-
-/* Remove default box-shadow and outlines from dropdown for minimalism */
-.react-phone-input .country-list {
-  box-shadow: 0 4px 28px rgba(38,115,77,0.11) !important;
-  border-radius: 8px !important;
-  border: 1px solid #e2e2e2 !important;
-}
-
-/* Optional: align input button with rest of styled card forms */
-.react-phone-input .selected-flag {
-  padding-left: 0;
-  padding-top: 1px;
-  padding-bottom: 1px;
-  height: 46px !important;
-  border: none !important;
-  background: transparent !important;
-}
-
-/* Always render globe as background by default, override with flag as soon as a flag is set */
-.react-phone-input .selected-flag .flag {
-  position: relative;
-}
-
-/* Force globe emoji when no background-image is set or background-position is 0 0 (no country selected) */
-.react-phone-input .selected-flag .flag:not([style*="background-image"]),
-.react-phone-input .selected-flag .flag[style*="background-image: none"],
-.react-phone-input .selected-flag .flag[style*="background-position: 0 0"] {
-  background-image: none !important;
-}
-
-.react-phone-input .selected-flag .flag:not([style*="background-image"])::before,
-.react-phone-input .selected-flag .flag[style*="background-image: none"]::before,
-.react-phone-input .selected-flag .flag[style*="background-position: 0 0"]::before {
-  content: "🌐";
-  position: absolute;
-  left: 0;
-  top: 0;
-  width: 100%;
-  height: 100%;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 22px;
-  color: #26734d;
-  z-index: 1;
-}
-
-
-
+/* Responsive Design */
 @media (max-width: 600px) {
   .contact-card {
     max-width: 98vw;
@@ -318,7 +200,7 @@ body {
   }
 }
 
-/* Nav / Misc (if you need) */
+/* Nav / Misc */
 nav, .navbar, .nav-menu, .nav-container {
   background: #26734d;
   color: #fff;
